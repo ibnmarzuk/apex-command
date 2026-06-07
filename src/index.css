@@ -1,0 +1,116 @@
+@import "tailwindcss";
+
+@import url('https://fonts.googleapis.com/css2?family=Rajdhani:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700;800;900&display=swap');
+
+:root {
+  /* === APEX COMMAND UNIFIED DESIGN SYSTEM === */
+
+  /* PRIMARY EXECUTION — Orange/Amber */
+  --apex-primary: #F97316;
+  --apex-primary-glow: rgba(249, 115, 22, 0.25);
+  --apex-primary-dim: rgba(249, 115, 22, 0.12);
+  --apex-primary-dark: #C2570B;
+
+  /* INTELLIGENCE — Cyan */
+  --apex-intel: #22D3EE;
+  --apex-intel-glow: rgba(34, 211, 238, 0.2);
+  --apex-intel-dim: rgba(34, 211, 238, 0.1);
+
+  /* AUTHORITY — Amber/Gold */
+  --apex-authority: #EAB308;
+  --apex-authority-glow: rgba(234, 179, 8, 0.2);
+
+  /* SURFACES */
+  --apex-bg: #080A0F;
+  --apex-surface-0: #080A0F;
+  --apex-surface-1: #0D1117;
+  --apex-surface-2: #111827;
+  --apex-surface-3: #1A2235;
+  --apex-surface-4: #1F2937;
+  --apex-border: rgba(255,255,255,0.06);
+  --apex-border-active: rgba(249, 115, 22, 0.4);
+
+  /* TEXT */
+  --apex-text-primary: #F8FAFC;
+  --apex-text-secondary: #94A3B8;
+  --apex-text-muted: #475569;
+  --apex-text-accent: #F97316;
+
+  /* STATUS */
+  --apex-success: #10B981;
+  --apex-warning: #F59E0B;
+  --apex-danger: #EF4444;
+  --apex-info: #22D3EE;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--apex-bg);
+  color: var(--apex-text-primary);
+  font-family: 'Outfit', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* Grid texture overlay */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(249,115,22,0.015) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(249,115,22,0.015) 1px, transparent 1px);
+  background-size: 40px 40px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--apex-surface-1); }
+::-webkit-scrollbar-thumb { background: var(--apex-surface-4); border-radius: 2px; }
+::-webkit-scrollbar-thumb:hover { background: var(--apex-primary); }
+
+/* Mono font util */
+.font-mono { font-family: 'JetBrains Mono', monospace; }
+.font-display { font-family: 'Rajdhani', sans-serif; }
+
+/* Glow effects */
+.glow-primary { box-shadow: 0 0 20px var(--apex-primary-glow), 0 0 40px var(--apex-primary-dim); }
+.glow-intel { box-shadow: 0 0 20px var(--apex-intel-glow); }
+.text-glow-primary { text-shadow: 0 0 20px var(--apex-primary-glow); }
+.text-glow-intel { text-shadow: 0 0 15px var(--apex-intel-glow); }
+
+/* Clip path accents */
+.clip-corner {
+  clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 0 100%);
+}
+.clip-corner-sm {
+  clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 0 100%);
+}
+
+@keyframes pulse-glow {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+@keyframes scan-line {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100vh); }
+}
+@keyframes fade-in-up {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes slide-in-left {
+  from { opacity: 0; transform: translateX(-20px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+@keyframes counter-up {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in-up { animation: fade-in-up 0.5s ease forwards; }
+.animate-slide-in { animation: slide-in-left 0.4s ease forwards; }
+.animate-pulse-glow { animation: pulse-glow 2s ease-in-out infinite; }
